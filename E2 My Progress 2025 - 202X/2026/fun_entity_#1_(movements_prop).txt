@@ -1,0 +1,74 @@
+@name Fun Entity #1 (Movements Prop)  
+@inputs Prop:entity 
+@outputs 
+@persist
+@strict
+
+#Oct 1 - 9 2026
+
+#entity:applyForce(vector force)
+
+event keyPressed(Player:entity, Key:string, Down:number, KeyBind:string) {
+    
+    if (Player:inVehicle() & Down & Key == "w") { #Activates when player is in the chair and run the following code beloow:
+    #print(W)
+    Forward = -500
+#print(S1)    
+#Speed = vec(S1,5,5)
+#Prop:propGravity(0)
+#Prop:applyForce(Speed)
+
+} elseif (!Down & Key == "w") { #prints 0 when key releases
+
+    Forward = 0
+    #print(W)    
+    #let S1 = 0
+    #print(S1)
+}
+    if (Down & Key == "s") { #Activates when player is in the chair and holding key s
+    Forward = 500   #backward
+     
+} elseif (!Down & Key == "s") { #prints 0 when key releases
+    Forward = 0 #backward cancel
+    }
+    
+    if (Down & Key == "a") { #Activates when player is in the chair and holding key s
+    Turn = -500   #turn-
+
+} elseif (!Down & Key == "a") { #prints 0 when key releases
+    Turn = 0 #turn
+
+}
+
+    if (Down & Key == "d" ) { #Activates when player is in the chair and holding key s
+    Turn = 500   #turn+
+} elseif (!Down & Key == "d" ) { #prints 0 when key releases
+    Turn = 0 #turn
+
+}
+
+    if (Down & Key == "space" ) { #Activates when player is in the chair and holding key s
+    Z = 500   #turn+
+} elseif (!Down & Key == "space" ) { #prints 0 when key releases
+    Z = -500 #turn
+
+}
+
+
+}
+    
+event tick() {
+        
+#print(S2)
+#Number=entity:isValid()
+if (Prop:isValid()) { #if prop is valid, run this code below
+#A -= 0.50    
+#print(A)
+
+Speed = vec(Forward,Turn,Z) #get the output live values from the event keyPress
+print(Speed)
+Prop:propGravity(0)
+Prop:applyForce(Speed)
+
+    }
+}

@@ -1,0 +1,73 @@
+@name ACE AMMO Counter Final
+@inputs AmmoStorage:entity
+@outputs 
+@persist 
+
+#October 12 2026
+
+
+event tick() {
+    
+    
+if (AmmoStorage:isValid()) {
+
+    AmmoM = AmmoStorage:acfMunitions() #remaining
+    AmmoC = AmmoStorage:acfCapacity()   #total count ammo
+    Percentage = (AmmoM/AmmoC) * 100
+    print(Percentage)
+
+if (Percentage < 50) {
+    
+    #print("low ammo 50%")
+
+        }
+    
+    }    
+
+}
+
+
+#entity:applyForce(vector force)
+
+
+
+
+#[
+
+
+@name ACE AMMO Counter Percentage (WIP1)
+@inputs Munitions:entity Capacity:entity
+@outputs 
+@persist 
+@strict
+
+
+
+#Number=entity:acfCapacity()
+
+
+
+
+#print(AmmoC)
+
+
+event tick() {
+    
+    
+if (Munitions:isValid()) {
+
+AmmoM = Munitions:acfMunitions() #remaining
+AmmoC = Capacity:acfCapacity()   #total count ammo
+
+Percentage = (AmmoM/AmmoC) * 100
+
+
+print(Percentage)
+
+    }
+}
+
+
+]#
+
+

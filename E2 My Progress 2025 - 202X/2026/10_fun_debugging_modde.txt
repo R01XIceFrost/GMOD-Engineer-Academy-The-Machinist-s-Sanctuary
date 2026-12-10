@@ -1,0 +1,94 @@
+@name 
+@inputs [Cam]:wirelink
+@outputs 
+@persist
+@trigger none 
+@strict
+
+
+#Nov 22 - 2026
+
+#E2 = entity():pos()
+
+
+#entity:propGravity(number gravity)
+#E2 = entity()
+Prop = propSpawn("models/props_junk/plasticbucket001a.mdl",0), Prop:propGravity(0), Prop:setColor(0,255,0) #Prop Parameters
+
+#Gun = propSpawn("models/weapons/w_rif_m4a1_silencer.mdl",Prop:pos(),0), Gun:propGravity(0),Gun:setMass(0)
+#Prop:parentTo(Gun)
+#Prop:weld(Gun)
+#entity:weld(entity target)
+#weld(entity ent1,entity ent2)
+#Entity=propSpawn(string model,vector pos,number frozen)
+Speed = 50000
+Key_W = 0
+Owner = owner()
+
+
+
+
+event keyPressed(Player:entity, Key:string, Down:number, KeyBind:string) {
+    
+    #print(W)
+    if (Player:inVehicle() & Down & Key == "w") { #Activates when player is in the chair and run the following code beloow:
+    
+    Key_W = 1
+    #print(W)
+    Prop:propFreeze(0)
+    #Gun:propFreeze(0)
+    
+    }
+    elseif (!Down & Key == "w") { #prints 0 when key releases
+
+    Key_W = 0
+    Prop:propFreeze(1)
+    #Gun:propFreeze(1)
+    #print(W)    
+    #let S1 = 0
+    #print(S1)
+    
+    }
+
+}
+
+
+event tick() {
+    
+
+Cam["Parent",entity]   = Prop
+Cam["Distance",number] = 35
+Cam["Position",vector] = Prop:toWorld(vec(0,0,20))
+Cam["Activated",number] = Owner:inVehicle()
+    
+PlayerAng = owner():eyeAngles()
+ 
+
+#print(PlayerAng)
+    
+#    if (Prop:isValid()) { #prop detected freeze
+        
+#         print("5")
+#}
+#print(W)
+    
+    if (Key_W) {        
+     #PropX = Prop:forward()
+     #print(PropX)
+     #entity:applyForce(vector force)
+
+     Prop:applyForce(Prop:forward() * Speed)
+     Prop:setAng(PlayerAng)
+    
+    # print(Prop)
+        
+    }
+     
+}
+
+
+
+#eentity:setAng(angle rot)
+#Angle=entity:eyeAngles()
+#
+
